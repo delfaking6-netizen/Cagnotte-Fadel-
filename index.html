@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎂 Cagnotte Anniversaire Fadel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #FF6B00;
+      --wave: #00A651;
+      --gold: #FFD700;
+      --dark: #0E0E0E;
+      --card: #1A1A1A;
+      --text: #F5F5F5;
+      --muted: #888;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: radial-gradient(ellipse at top, #1f1400 0%, var(--dark) 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .emoji-big { font-size: 64px; display: block; margin-bottom: 16px; animation: bounce 2s infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .date-badge {
+      display: inline-block;
+      margin-top: 16px;
+      background: rgba(255,215,0,0.12);
+      border: 1px solid rgba(255,215,0,0.3);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* PROGRESS */
+    .progress-section {
+      padding: 32px 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .progress-label { font-size: 13px; color: var(--muted); }
+    .progress-amount {
+      font-family: 'Sora', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .progress-amount span { font-size: 13px; color: var(--muted); font-weight: 400; }
+    .progress-bar-bg {
+      height: 12px;
+      background: #2a2a2a;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--wave), var(--orange));
+      border-radius: 6px;
+      transition: width 1s ease;
+      width: 0%;
+    }
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .progress-stats b { color: var(--text); }
+
+    /* PAYMENT METHODS */
+    .payment-section {
+      padding: 0 20px 32px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .pay-cards { display: flex; flex-direction: column; gap: 12px; }
+    .pay-card {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .pay-card:hover { transform: translateY(-2px); }
+    .pay-card.wave { background: linear-gradient(135deg, #00A651, #007A3D); box-shadow: 0 8px 24px rgba(0,166,81,0.25); }
+    .pay-card.orange { background: linear-gradient(135deg, #FF6B00, #CC4400); box-shadow: 0 8px 24px rgba(255,107,0,0.25); }
+    .pay-icon { font-size: 36px; flex-shrink: 0; }
+    .pay-info { flex: 1; }
+    .pay-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; color: #fff; }
+    .pay-number { font-size: 13px; opacity: 0.85; color: #fff; margin-top: 2px; }
+    .pay-arrow { font-size: 20px; color: rgba(255,255,255,0.6); }
+    .pay-card .pay-instruction {
+      font-size: 11px;
+      opacity: 0.7;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    /* CONTRIBUTE FORM */
+    .form-section {
+      padding: 0 20px 32px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .form-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid #2a2a2a;
+    }
+    .form-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .field input, .field select {
+      width: 100%;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--orange); }
+    .field select option { background: #111; }
+    .amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .amount-btn {
+      flex: 1;
+      min-width: 70px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #111;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .amount-btn:hover, .amount-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #000;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { opacity: 0.92; transform: scale(1.01); }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* TRANSACTIONS */
+    .tx-section {
+      padding: 0 20px 40px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .tx-list { display: flex; flex-direction: column; gap: 10px; }
+    .tx-item {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #222;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .tx-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .tx-avatar.wave-bg { background: rgba(0,166,81,0.18); }
+    .tx-avatar.orange-bg { background: rgba(255,107,0,0.18); }
+    .tx-info { flex: 1; }
+    .tx-name { font-weight: 600; font-size: 14px; }
+    .tx-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tx-amount { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--gold); font-size: 15px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .empty-state span { display: block; font-size: 36px; margin-bottom: 8px; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1f1f1f;
+      border: 1px solid #333;
+      color: var(--text);
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #333;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="emoji-big">🎂</span>
+    <h1>Bonne Fête Fadel !</h1>
+    <p>Participez à la cagnotte pour célébrer cet anniversaire spécial 🎉</p>
+    <span class="date-badge">📅 11 Juin 2026</span>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label">Cagnotte collectée</span>
+      <div class="progress-amount" id="totalDisplay">0 <span>FCFA</span></div>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-stats">
+      <span><b id="countDisplay">0</b> contribution(s)</span>
+      <span>Objectif: <b>100 000 FCFA</b></span>
+    </div>
+  </div>
+
+  <!-- PAYMENT METHODS -->
+  <div class="payment-section">
+    <div class="section-title">Payer via</div>
+    <div class="pay-cards">
+      <a class="pay-card wave" href="https://wave.com/send?phone=+22605614156" target="_blank">
+        <div class="pay-icon">🌊</div>
+        <div class="pay-info">
+          <div class="pay-name">Wave</div>
+          <div class="pay-number">+226 05 61 41 56</div>
+          <div class="pay-instruction">Appuyez pour ouvrir Wave</div>
+        </div>
+        <div class="pay-arrow">→</div>
+      </a>
+      <a class="pay-card orange" href="tel:+22605614156">
+        <div class="pay-icon">🟠</div>
+        <div class="pay-info">
+          <div class="pay-name">Orange Money</div>
+          <div class="pay-number">+226 05 61 41 56</div>
+          <div class="pay-instruction">Envoyez via #144# ou l'appli</div>
+        </div>
+        <div class="pay-arrow">→</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- DECLARE CONTRIBUTION -->
+  <div class="form-section">
+    <div class="section-title">Déclarer ma contribution</div>
+    <div class="form-card">
+      <h3>✅ J'ai envoyé ma part !</h3>
+
+      <div class="field">
+        <label>Votre prénom</label>
+        <input type="text" id="nameInput" placeholder="Ex: Aminata, Kofi, Jean..." />
+      </div>
+
+      <div class="field">
+        <label>Moyen de paiement</label>
+        <select id="methodSelect">
+          <option value="wave">🌊 Wave</option>
+          <option value="orange">🟠 Orange Money</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Montant envoyé (FCFA)</label>
+        <div class="amounts">
+          <div class="amount-btn" onclick="selectAmount(1000, this)">1 000</div>
+          <div class="amount-btn" onclick="selectAmount(2000, this)">2 000</div>
+          <div class="amount-btn" onclick="selectAmount(5000, this)">5 000</div>
+          <div class="amount-btn" onclick="selectAmount(10000, this)">10 000</div>
+        </div>
+        <input type="number" id="amountInput" placeholder="Ou saisir un montant..." min="100" />
+      </div>
+
+      <button class="btn-submit" onclick="addContribution()">🎁 Valider ma contribution</button>
+    </div>
+  </div>
+
+  <!-- TRANSACTIONS LIST -->
+  <div class="tx-section">
+    <div class="section-title">Contributions 🎊</div>
+    <div class="tx-list" id="txList">
+      <div class="empty-state" id="emptyState">
+        <span>💫</span>
+        Soyez le premier à contribuer !
+      </div>
+    </div>
+  </div>
+
+  <footer>Fait avec ❤️ pour Fadel — Joyeux Anniversaire !</footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'cagnotte_fadel_2026';
+    const GOAL = 100000;
+
+    let contributions = [];
+
+    // Load from storage
+    async function loadData() {
+      try {
+        const result = await window.storage.get(STORAGE_KEY);
+        if (result && result.value) {
+          contributions = JSON.parse(result.value);
+        }
+      } catch (e) {
+        contributions = [];
+      }
+      render();
+    }
+
+    async function saveData() {
+      try {
+        await window.storage.set(STORAGE_KEY, JSON.stringify(contributions));
+      } catch(e) {}
+    }
+
+    function selectAmount(val, el) {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('amountInput').value = val;
+    }
+
+    function addContribution() {
+      const name = document.getElementById('nameInput').value.trim();
+      const amount = parseInt(document.getElementById('amountInput').value);
+      const method = document.getElementById('methodSelect').value;
+
+      if (!name) return showToast('✏️ Entrez votre prénom');
+      if (!amount || amount < 100) return showToast('💰 Entrez un montant valide');
+
+      const entry = {
+        id: Date.now(),
+        name,
+        amount,
+        method,
+        time: new Date().toLocaleString('fr-FR', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })
+      };
+
+      contributions.unshift(entry);
+      saveData();
+      render();
+
+      // Reset
+      document.getElementById('nameInput').value = '';
+      document.getElementById('amountInput').value = '';
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+
+      showToast('🎉 Merci ' + name + ' ! Contribution enregistrée');
+    }
+
+    function render() {
+      const total = contributions.reduce((s, c) => s + c.amount, 0);
+      document.getElementById('totalDisplay').innerHTML = total.toLocaleString('fr-FR') + ' <span>FCFA</span>';
+      document.getElementById('countDisplay').textContent = contributions.length;
+
+      const pct = Math.min((total / GOAL) * 100, 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+
+      const list = document.getElementById('txList');
+      const empty = document.getElementById('emptyState');
+
+      if (contributions.length === 0) {
+        empty.style.display = 'block';
+        // remove old items
+        [...list.querySelectorAll('.tx-item')].forEach(el => el.remove());
+        return;
+      }
+
+      empty.style.display = 'none';
+      list.innerHTML = '';
+
+      contributions.forEach(c => {
+        const isWave = c.method === 'wave';
+        const div = document.createElement('div');
+        div.className = 'tx-item';
+        div.innerHTML = `
+          <div class="tx-avatar ${isWave ? 'wave-bg' : 'orange-bg'}">${isWave ? '🌊' : '🟠'}</div>
+          <div class="tx-info">
+            <div class="tx-name">${escHtml(c.name)}</div>
+            <div class="tx-time">${c.time} · ${isWave ? 'Wave' : 'Orange Money'}</div>
+          </div>
+          <div class="tx-amount">+${c.amount.toLocaleString('fr-FR')} F</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function escHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
